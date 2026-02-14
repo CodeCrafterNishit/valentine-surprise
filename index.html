@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Will You Be My Valentine?</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+      }
+
+      /* Floating hearts animation */
+      .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        color: white;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* Card container */
+      .card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 40px 60px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        position: relative;
+      }
+
+      h1 {
+        font-family: "Pacifico", cursive;
+        color: white;
+        font-size: 2.5rem;
+      }
+
+      .buttons {
+        margin-top: 30px;
+        position: relative;
+        height: 150px;
+      }
+
+      button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: absolute;
+      }
+
+      #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        left: 30%;
+      }
+
+      #noBtn {
+        background-color: white;
+        color: #ff4d6d;
+        left: 55%;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+
+      #message {
+        margin-top: 30px;
+        font-size: 1.5rem;
+        color: white;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Will You Be My Valentine? 💘</h1>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😢</button>
+      </div>
+
+      <div id="message"></div>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const message = document.getElementById("message");
+
+      let noClickCount = 0;
+
+      // Smooth move instead of vanish
+      noBtn.addEventListener("mouseover", () => {
+        const card = document.querySelector(".card");
+        const rect = card.getBoundingClientRect();
+
+        const x = Math.random() * (rect.width - 100);
+        const y = Math.random() * (rect.height - 50);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        // Slowly grow yes button
+        yesBtn.style.transform = "scale(" + (1.2 + noClickCount * 0.2) + ")";
+        noClickCount++;
+      });
+
+      // If she somehow clicks No
+      noBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        message.innerHTML =
+          "Ohhh 😮 you're really choosing NO? Wow. I'm heartbroken 💔";
+      });
+
+      // If she clicks Yes
+      yesBtn.addEventListener("click", () => {
+        document.querySelector(".buttons").style.display = "none";
+        message.style.display = "block";
+        message.innerHTML = "YAYYYYYY 😍💞 You just made my day!!!";
+      });
+
+      // Floating hearts generator
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+
+      setInterval(createHeart, 500);
+    </script>
+  </body>
+</html>
